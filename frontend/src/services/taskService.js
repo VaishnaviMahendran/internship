@@ -1,0 +1,19 @@
+import api from './api';
+
+export const taskService = {
+  getTasks: () => {
+    return api.get('/tasks');
+  },
+
+  createTask: (taskData) => {
+    return api.post('/tasks', taskData);
+  },
+
+  updateTask: (id, taskData) => {
+    return api.put(`/tasks/${id}`, taskData);
+  },
+
+  deleteTask: (id) => {
+    return api.delete(`/tasks/${id}`);
+  }
+};
